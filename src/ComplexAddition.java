@@ -1,23 +1,49 @@
+
 import java.util.Scanner;
 
 class Complex {
-    
+    int real;
+    int imaginary;
 
-    // TODO: parameterized constructor Complex(int real, int imag)
+    // Constructor to initialize values
+    public Complex(int real, int imaginary) {
+        this.real = real;
+        this.imaginary = imaginary;
+    }
 
-    // TODO: Method to add two complex numbers: add(Complex other) returning new Complex
-    // Or static method add(Complex c1, Complex c2)
+    // Method to add two complex numbers
+    public Complex add(Complex other) {
+        int newReal = this.real + other.real;
+        int newImaginary = this.imaginary + other.imaginary;
+        return new Complex(newReal, newImaginary);
+    }
+
+    // Method to display the complex number in "a + ib" format
+    public void display() {
+        System.out.println(this.real + " + " + this.imaginary + "i");
+    }
 }
 
 public class ComplexAddition {
-    
-        // TODO: Read real1, imag1
-        // TODO: Read real2, imag2
-        
-        // TODO: Create two Complex objects
-        
-        // TODO: Add them
-        
-        // TODO: Print result in "real + imagi" format (e.g., "6 + 8i")
-    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read the real and imaginary parts of the first number
+        int r1 = sc.nextInt();
+        int i1 = sc.nextInt();
+        Complex c1 = new Complex(r1, i1);
+
+        // Read the real and imaginary parts of the second number
+        int r2 = sc.nextInt();
+        int i2 = sc.nextInt();
+        Complex c2 = new Complex(r2, i2);
+
+        // Add the numbers
+        Complex sum = c1.add(c2);
+
+        // Print the result
+        sum.display();
+
+        sc.close();
+    }
 }
